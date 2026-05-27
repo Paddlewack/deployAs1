@@ -8,6 +8,8 @@ import {
   Navigate,
 } from "react-router-dom";
 import Home from './routes/home.jsx';
+import Works from './routes/works.jsx';
+import Project1 from './routes/project1.jsx';
 
 const router = createBrowserRouter([
   {
@@ -22,14 +24,18 @@ const router = createBrowserRouter([
         path: "home",
         element: <Home />,
       },
-      // {
-      //   path: "products",
-      //   element: <Products />
-      // },
-      // {
-      //   path: "*",
-      //   element: <Navigate to="/home" replace />,
-      // }, 
+      {
+        path: "works",
+        element: <Works />
+      },
+      {
+        path: "project1",
+        element: <Project1 />
+      },
+      {
+        path: "*",
+        element: <Navigate to="/home" replace />,
+      }, 
     ],
   },
 ]);

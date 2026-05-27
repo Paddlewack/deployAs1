@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   Box,
   Flex,
@@ -15,7 +15,7 @@ import { GiHamburgerMenu } from "react-icons/gi";
 
 const NAV_ITEMS = [
   { label: "Home", active: true },
-  { label: "Works"},
+  { label: "Works" },
   { label: "Project 1", indent:1},
   { label: "Project 2", indent:1},
   { label: "Project 3", indent:1},
@@ -113,9 +113,10 @@ function Sidebar({ onNavigate}) {
 
 export default function SideBarNav() {
   const [currentPage, setCurrentPage] = useState("Home");
+  const navigate = useNavigate()
 
   const handleNavigate = (label) => {
-    setCurrentPage(label);
+    navigate(`/${label.toLowerCase().replace(/\s/g, "")}`)
   };
 
   return (

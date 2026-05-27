@@ -4,6 +4,12 @@ import { ChakraProvider, createSystem, defaultConfig, defineConfig } from '@chak
 import { ColorModeProvider } from './color-mode'
 
 const config = defineConfig({
+  globalCss: {
+    body: {
+      bg: 'bg',
+      color: 'text',
+    },
+  },
   theme: {
     tokens: {
       colors: {
@@ -18,12 +24,16 @@ const config = defineConfig({
       colors: {
         // Map roles to your palette
         bg: {
-          default: { value: '{colors.cream}' },      // light mode bg
-          _dark:   { value: '{colors.deepForest}' },  // dark mode bg
+          value: {
+            base:  '{colors.white}',
+            _dark: '{colors.black}',
+          }
         },
         text: {
-          default: { value: '{colors.black}' },
-          _dark:   { value: '{colors.white}' },
+          value: {
+            base:  '{colors.black}',
+            _dark: '{colors.white}',
+          }
         },
         primary: {
           solid:     { value: '{colors.peach}' },

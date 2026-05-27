@@ -4,7 +4,7 @@ import { Flex } from "@chakra-ui/react";
 
 export default function Root(){
     return(
-        <Flex colorPalette="primary" h="100vh" overflow="hidden">
+        <Flex bg="bg" colorPalette="primary" h="100vh" overflow="hidden">
             <SideBarNav/>
             <Outlet/>
         </Flex>

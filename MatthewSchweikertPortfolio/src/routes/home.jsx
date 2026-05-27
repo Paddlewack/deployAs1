@@ -12,7 +12,7 @@ export default function Home(){
             </Box>
         </Flex>
         <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)", lg: "repeat(3, 1fr" }} gap={4} padding={4}>
-            <Card.Root width="80%" key="1">
+            <Card.Root width="80%" key="1" mx="auto">
                 <Card.Body gap="2">
                 <Card.Title>Skill 1</Card.Title>
                 <Card.Description>
@@ -23,7 +23,7 @@ export default function Home(){
                 </Card.Body>
             </Card.Root>
 
-            <Card.Root width="80%" key="2">
+            <Card.Root width="80%" key="2" mx="auto">
                 <Card.Body gap="2">
                 <Card.Title>Skill 2</Card.Title>
                 <Card.Description>
@@ -34,7 +34,7 @@ export default function Home(){
                 </Card.Body>
             </Card.Root>
 
-            <Card.Root width="80%" key="3">
+            <Card.Root width="80%" key="3" mx="auto">
                 <Card.Body gap="2">
                 <Card.Title>Skill 3</Card.Title>
                 <Card.Description>
