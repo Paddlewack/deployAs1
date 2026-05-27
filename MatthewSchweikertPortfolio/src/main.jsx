@@ -10,6 +10,11 @@ import {
 import Home from './routes/home.jsx';
 import Works from './routes/works.jsx';
 import Project1 from './routes/project1.jsx';
+import Project2 from './routes/project2.jsx';
+import Project3 from './routes/project3.jsx';
+import Education from './routes/education.jsx';
+import Experience from './routes/experience.jsx';
+import About from './routes/about.jsx';
 
 const router = createBrowserRouter([
   {
@@ -31,6 +36,26 @@ const router = createBrowserRouter([
       {
         path: "project1",
         element: <Project1 />
+      },
+      {
+        path: "project2",
+        element: <Project2 />
+      },
+      {
+        path: "project3",
+        element: <Project3 />
+      },
+      {
+        path: "education",
+        element: <Education />
+      },
+      {
+        path: "experience",
+        element: <Experience />
+      },
+      {
+        path: "about",
+        element: <About />
       },
       {
         path: "*",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   Box,
   Flex,
@@ -33,13 +33,13 @@ function NavItem({ label, active, onClick, indent}) {
       <Button onClick={onClick} variant="solid" background={active ? '#c57b57' : null} marginLeft={indent*5}>
         <Flex
           align="center"
-          gap={0}
+          gap="0"
           justify="flex-start"
           px="0"
           py={3}
           w="100%"
           borderRadius="xl"
-          fontWeight={active ? 600 : 400}
+          fontWeight={active ? "semibold" : "normal"}
           fontSize="sm"
           transition="all 0.15s"
           position="relative"
@@ -64,7 +64,17 @@ function NavItem({ label, active, onClick, indent}) {
 }
 
 function Sidebar({ onNavigate}) {
-  const [activeItem, setActiveItem] = useState("Home");
+  const location = useLocation();
+  
+  const getActiveFromPath = (path) => {
+    const segment = path.replace("/", "") || "home";
+    return NAV_ITEMS.find(
+      (item) => item.label.toLowerCase().replace(/\s/g, "") === segment
+    )?.label ?? "Home";
+  };
+
+  const [activeItem, setActiveItem] = useState(() => getActiveFromPath(location.pathname));
+
 
   const handleClick = (label) => {
     setActiveItem(label);
@@ -136,6 +146,7 @@ export default function SideBarNav() {
         <Drawer.Root placement="start">
           <Box
           display={{base: "block", md: "none"}}
+          bg="black"
           position="fixed"
           top={3}
           left={3}
@@ -151,11 +162,15 @@ export default function SideBarNav() {
         <Drawer.Backdrop />
         <Drawer.Positioner>
           <Drawer.Content>
-            <Drawer.Body>
+            <Drawer.Body colorPalette="primary" bg="bg">
                 <Sidebar onNavigate={handleNavigate} />
             </Drawer.Body>
             <Drawer.CloseTrigger asChild>
-              <CloseButton size="sm" />
+              <CloseButton 
+              size="sm" 
+                bg={{ base: "black", _dark: "white" }}
+                color={{ base: "white", _dark: "black" }}
+              />
             </Drawer.CloseTrigger>
           </Drawer.Content>
         </Drawer.Positioner>

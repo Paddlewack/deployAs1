@@ -6,7 +6,7 @@ export default function Root(){
     return(
         <Flex bg="bg" colorPalette="primary" h="100vh" overflow="hidden">
             <SideBarNav/>
-            <Outlet/>
+            <Outlet />
         </Flex>
         
     )

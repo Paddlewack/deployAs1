@@ -8,7 +8,7 @@ export default function Project1(){
 
     return(
         <Flex direction="column">
-        <Heading alignSelf={{base: "center", md: "start"}} my="6" mx="5vw" size="2xl">Project 1</Heading>
+        <Heading alignSelf={{base: "center", md: "start"}} ml="5vw" mt="5vh" size="5xl">Project 1</Heading>
         <ProjectSummary role={role} goal={goal} outcomes={outcomes} />
         </Flex>
     )
