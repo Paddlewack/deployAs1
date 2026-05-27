@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Outlet } from "react-router-dom";
 import {
   Box,
   Flex,
@@ -6,7 +7,6 @@ import {
   Text,
   IconButton,
   Drawer,
-  Tooltip,
   Button,
   Portal,
   CloseButton,
@@ -16,9 +16,9 @@ import { GiHamburgerMenu } from "react-icons/gi";
 const NAV_ITEMS = [
   { label: "Home", active: true },
   { label: "Works"},
-  { label: "Project 1"},
-  { label: "Project 2"},
-  { label: "Project 3"},
+  { label: "Project 1", indent:1},
+  { label: "Project 2", indent:1},
+  { label: "Project 3", indent:1},
   { label: "Education"},
   { label: "Experience"},
   { label: "About"},
@@ -28,17 +28,14 @@ const BOTTOM_ITEMS = [
   { label: "Email" },
 ];
 
-function NavItem({ label, active, onClick, compact = false }) {
+function NavItem({ label, active, onClick, indent}) {
     return (
-    <Tooltip.Root colorPalette="primary">
-      <Tooltip.Trigger asChild>
+      <Button onClick={onClick} variant="solid" background={active ? '#c57b57' : null} marginLeft={indent*5}>
         <Flex
-          as="button"
-          onClick={onClick}
           align="center"
-          gap={compact ? 0 : 3}
-          justify={compact ? "center" : "flex-start"}
-          px={compact ? 0 : 4}
+          gap={0}
+          justify="flex-start"
+          px="0"
           py={3}
           w="100%"
           borderRadius="xl"
@@ -60,19 +57,13 @@ function NavItem({ label, active, onClick, compact = false }) {
               borderRightRadius="full"
             />
           )}
-          {!compact && (
             <Text flex={1} textAlign="left">{label}</Text>
-          )}
         </Flex>
-      </Tooltip.Trigger>
-      {compact && (
-        <Tooltip.Content>{label}</Tooltip.Content>
-      )}
-    </Tooltip.Root>
+      </Button>
   );
 }
 
-function Sidebar({ onNavigate, compact = false }) {
+function Sidebar({ onNavigate}) {
   const [activeItem, setActiveItem] = useState("Home");
 
   const handleClick = (label) => {
@@ -82,71 +73,39 @@ function Sidebar({ onNavigate, compact = false }) {
 
   return (
     <Flex
-      colorPalette="primary"
       direction="column"
       h="100%"
       borderRight="1px solid"
       py={6}
-      px={compact ? 2 : 4}
+      px={4}
       gap={1}
     >
       <Flex
         align="center"
-        justify={compact ? "center" : "flex-start"}
+        justify={"flex-start"}
         gap={3}
-        px={compact ? 0 : 2}
+        px={2}
         mb={8}
       >
-        {!compact && (
           <Text fontWeight={700} fontSize="md" letterSpacing="-0.02em">
-            Stellar
+            Matthew Schweikert
           </Text>
-        )}
       </Flex>
 
       <VStack align="stretch" gap={1} flex={1}>
         {NAV_ITEMS.map((item) => (
-          <NavItem
+          <NavItem background="color.grey"
             key={item.label}
             {...item}
             active={activeItem === item.label}
             onClick={() => handleClick(item.label)}
-            compact={compact}
           />
         ))}
       </VStack>
 
 
       <VStack align="stretch" gap={1}>
-        {BOTTOM_ITEMS.map((item) => (
-          <NavItem
-            key={item.label}
-            {...item}
-            active={false}
-            onClick={() => handleClick(item.label)}
-            compact={compact}
-          />
-        ))}
-
-        <Flex
-          align="center"
-          gap={compact ? 0 : 3}
-          justify={compact ? "center" : "flex-start"}
-          px={compact ? 0 : 2}
-          py={2}
-          mt={2}
-        >
-          {!compact && (
-            <Box>
-              <Text fontSize="sm" fontWeight={600} lineHeight={1.3}>
-                Jordan Lee
-              </Text>
-              <Text fontSize="xs" lineHeight={1.3}>
-                Pro plan
-              </Text>
-            </Box>
-          )}
-        </Flex>
+        matthew@gmail.com
       </VStack>
     </Flex>
   );
@@ -160,42 +119,39 @@ export default function SideBarNav() {
   };
 
   return (
-      <Flex colorPalette="primary" h="100vh" overflow="hidden">
+      <>
         {/* Desktop sidebar — full width */}
         <Box
-          display={{ base: "none", lg: "flex" }}
-          w="220px"
+          display={{ base: "none", md: "flex" }}
+          w="300px"
           flexShrink={0}
           flexDirection="column"
           h="100%"
         >
-          <Sidebar onNavigate={handleNavigate} compact={false} />
-        </Box>
-
-        {/* Desktop sidebar — compact (md–lg) */}
-        <Box
-          display={{ base: "none", md: "flex", lg: "none" }}
-          w="64px"
-          flexShrink={0}
-          flexDirection="column"
-          h="100%"
-        >
-          <Sidebar onNavigate={handleNavigate} compact={true} />
+          <Sidebar onNavigate={handleNavigate}/>
         </Box>
 
         {/* Mobile drawer */}
-        <Drawer.Root >
-      <Flex display={{ base: "flex", md: "none" }} >
-    <Drawer.Trigger asChild>
-      <IconButton display={{ base: "flex", md: "none" }} icon={<GiHamburgerMenu />} variant="ghost" aria-label="Open menu" />
-    </Drawer.Trigger>
-  </Flex>
+        <Drawer.Root placement="start">
+          <Box
+          display={{base: "block", md: "none"}}
+          position="fixed"
+          top={3}
+          left={3}
+          zIndex="overlay"
+          >
+            <Drawer.Trigger asChild>
+            <IconButton display={{ base: "flex", md: "none" }} variant="solid" aria-label="Open menu">
+              <GiHamburgerMenu />
+            </IconButton>
+            </Drawer.Trigger>
+          </Box>
       <Portal>
         <Drawer.Backdrop />
         <Drawer.Positioner>
           <Drawer.Content>
             <Drawer.Body>
-                <Sidebar onNavigate={handleNavigate} compact={false} />
+                <Sidebar onNavigate={handleNavigate} />
             </Drawer.Body>
             <Drawer.CloseTrigger asChild>
               <CloseButton size="sm" />
@@ -204,41 +160,6 @@ export default function SideBarNav() {
         </Drawer.Positioner>
       </Portal>
     </Drawer.Root>
-
-        {/* Main content */}
-        <Flex direction="column" flex={1} overflow="hidden">
-          <Box flex={1} overflowY="auto" p={{ base: 5, md: 8 }}>
-            <Text
-              fontSize={{ base: "xl", md: "2xl" }}
-              fontWeight={700}
-              mb={1}
-              letterSpacing="-0.02em"
-            >
-              {currentPage}
-            </Text>
-            <Text fontSize="sm" mb={8}>
-              Welcome back, Jordan. Here's what's happening.
-            </Text>
-
-            {/* Demo grid */}
-            <Flex wrap="wrap" gap={4}>
-              {["Metric A", "Metric B", "Metric C", "Metric D"].map((m, i) => (
-                <Box
-                  key={m}
-                  flex="1 1 160px"
-                  border="1px solid"
-                  borderRadius="xl"
-                  p={5}
-                >
-                  <Text fontSize="xs" mb={1}>{m}</Text>
-                  <Text fontSize="2xl" fontWeight={700}>
-                    {["2,840", "94%", "$12.4k", "138"][i]}
-                  </Text>
-                </Box>
-              ))}
-            </Flex>
-          </Box>
-        </Flex>
-      </Flex>
+      </>
   );
 }
