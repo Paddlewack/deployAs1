@@ -10,25 +10,27 @@ import {
   Button,
   Portal,
   CloseButton,
+  Link,
 } from "@chakra-ui/react";
 import { GiHamburgerMenu } from "react-icons/gi";
 
 const NAV_ITEMS = [
-  { label: "Home", active: true },
-  { label: "Works" },
-  { label: "Project 1", indent:1},
-  { label: "Project 2", indent:1},
-  { label: "Project 3", indent:1},
-  { label: "Education"},
-  { label: "Experience"},
-  { label: "About"},
+  { route: "home", label: "Home", active: true },
+  { route: "works", label: "Works" },
+  { route: "project1", label: "Astro Arena", indent:1},
+  { route: "project2", label: "This Website", indent:1},
+  { route: "project3", label: "A Database", indent:1},
+  { route: "education", label: "Education"},
+  { route: "experience", label: "Experience"},
+  { route: "about", label: "About"},
 ];
 
 const BOTTOM_ITEMS = [
   { label: "Email" },
 ];
+const emailAddress = "matthew.trekiewhcs@gmail.com"
 
-function NavItem({ label, active, onClick, indent}) {
+function NavItem({ route, label, active, onClick, indent}) {
     return (
       <Button onClick={onClick} variant="solid" background={active ? '#c57b57' : null} marginLeft={indent*5}>
         <Flex
@@ -69,16 +71,16 @@ function Sidebar({ onNavigate}) {
   const getActiveFromPath = (path) => {
     const segment = path.replace("/", "") || "home";
     return NAV_ITEMS.find(
-      (item) => item.label.toLowerCase().replace(/\s/g, "") === segment
-    )?.label ?? "Home";
+      (item) => item.route.toLowerCase().replace(/\s/g, "") === segment
+    )?.route ?? "home";
   };
 
   const [activeItem, setActiveItem] = useState(() => getActiveFromPath(location.pathname));
 
 
-  const handleClick = (label) => {
-    setActiveItem(label);
-    onNavigate?.(label);
+  const handleClick = (route) => {
+    setActiveItem(route);
+    onNavigate?.(route);
   };
 
   return (
@@ -105,18 +107,17 @@ function Sidebar({ onNavigate}) {
       <VStack align="stretch" gap={1} flex={1}>
         {NAV_ITEMS.map((item) => (
           <NavItem background="color.grey"
-            key={item.label}
+            key={item.route}
             {...item}
-            active={activeItem === item.label}
-            onClick={() => handleClick(item.label)}
+            active={activeItem === item.route}
+            onClick={() => handleClick(item.route)}
           />
         ))}
       </VStack>
 
-
-      <VStack align="stretch" gap={1}>
-        matthew@gmail.com
-      </VStack>
+      <Link color={{base: "black", _dark:"white"}} align="stretch" href={`mailto:${emailAddress}`}>
+          {emailAddress}
+      </Link>      
     </Flex>
   );
 }
@@ -125,8 +126,8 @@ export default function SideBarNav() {
   const [currentPage, setCurrentPage] = useState("Home");
   const navigate = useNavigate()
 
-  const handleNavigate = (label) => {
-    navigate(`/${label.toLowerCase().replace(/\s/g, "")}`)
+  const handleNavigate = (route) => {
+    navigate(`/${route}`)
   };
 
   return (

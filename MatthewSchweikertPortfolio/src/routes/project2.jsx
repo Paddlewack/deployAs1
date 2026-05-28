@@ -1,15 +1,17 @@
-import { Flex, Heading } from "@chakra-ui/react";
+import { Flex, Heading, Image } from "@chakra-ui/react";
 import ProjectSummary from "../components/ui/projectSummary";
+import thisWebsite from "../assets/this-website.png"
 
 export default function Project2(){
-    var role = "Lorem ipsum"
-    var goal = "Bacon ipsum dolor amet alcatra corned beef bacon t-bone mortadella brisket flank. Tri-tip t-bone meatloaf shoulder spare ribs turkey. Ball tip bacon turducken, alcatra polony tri-tip andouille pork loin buffalo pork belly drumstick t-bone short loin kielbasa. Mortadella rump picanha meatloaf bacon turkey buffalo ball tip chislic. Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."
-    var outcomes = "Bacon ipsum dolor amet alcatra corned beef bacon t-bone mortadella brisket flank. Tri-tip t-bone meatloaf shoulder spare ribs turkey. Ball tip bacon turducken, alcatra polony tri-tip andouille pork loin buffalo pork belly drumstick t-bone short loin kielbasa. Mortadella rump picanha meatloaf bacon turkey buffalo ball tip chislic. Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."
+    var role = "Web design and development (frontend)"
+    var goal = "A responsive, funstional, and appealing website made using React technologies."
+    var outcomes = "Well, how does it feel? Does it work? I'd be inclined to say yes."
 
     return(
         <Flex direction="column">
-        <Heading alignSelf={{base: "center", md: "start"}} ml="5vw" mt="5vh" size="5xl">Project 2</Heading>
+        <Heading alignSelf={{base: "center", md: "start"}} ml="5vw" mt="5vh" size="5xl">This Website</Heading>
         <ProjectSummary role={role} goal={goal} outcomes={outcomes} />
+        <Image alignSelf="center" width={{base: "100%", md:"60%"}} bg="colorPalette.muted" padding={4} mx="5vh" my="4" src={thisWebsite} />
         </Flex>
     )
 }

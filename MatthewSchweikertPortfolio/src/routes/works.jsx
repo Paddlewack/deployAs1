@@ -1,4 +1,4 @@
-import { Grid, Heading, Box, Text, Flex } from "@chakra-ui/react"
+import { Grid, Heading, Box, Text, Flex, Link } from "@chakra-ui/react"
 
 export default function Works(){
     return(
@@ -7,24 +7,23 @@ export default function Works(){
         <Flex my="auto" direction="column" justifyContent="center">
             
             <Grid pt="50px" mx="5vw" gap="4" templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }}>
-                <WorksCard projName="Project 1" projDesc="Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."/>
-                <WorksCard projName="Project 2" projDesc="Bacon ipsum dolor amet alcatra corned beef bacon t-bone mortadella brisket flank. Tri-tip t-bone meatloaf shoulder spare ribs turkey. Ball tip bacon turducken, alcatra polony tri-tip andouille pork loin buffalo pork belly drumstick t-bone short loin kielbasa. Mortadella rump picanha meatloaf bacon turkey buffalo ball tip chislic. Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."/>
-                <WorksCard projName="Project 3" projDesc="Bacon ipsum dolor amet alcatra corned beef bacon t-bone mortadella brisket flank. Tri-tip t-bone meatloaf shoulder spare ribs turkey. Ball tip bacon turducken, alcatra polony tri-tip andouille pork loin buffalo pork belly drumstick t-bone short loin kielbasa. Mortadella rump picanha meatloaf bacon turkey buffalo ball tip chislic. Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."/>
+                <WorksCard route="/project1" projName="Astro Arena" projDesc="With myself as the primary programmer the team was able to develop a simple yet functional networked multiplayer game in Unity."/>
+                <WorksCard route="/project2" projName="This Website" projDesc="Look around! This entire website has been designed and developed by myself, using React and Chakra UI."/>
+                <WorksCard route="/project3" projName="A Database" projDesc="A have made a database. Source: trust me bro."/>
             </Grid>
         </Flex>
         </Flex>
-        
     )
 }
-function WorksCard({projName, projDesc}){
+function WorksCard({projName, projDesc, route}){
     return(
-        <Box bg="colorPalette.muted" color="black" rounded={6} p="5" width="95%" mx="auto">
+        <Link flexDirection="column" href={route} bg="colorPalette.muted" color="black" rounded={6} p="5" width="95%" mx="auto">
             <Heading mx="1" my="4">
                 {projName}
             </Heading>
             <Text mx="1" my="4">
                 {projDesc}
             </Text>
-        </Box>
+        </Link>
     )
 }

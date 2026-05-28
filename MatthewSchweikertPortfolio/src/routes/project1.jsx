@@ -1,15 +1,19 @@
-import { Flex, Heading } from "@chakra-ui/react";
+import { Flex, Heading, VStack, Image } from "@chakra-ui/react";
 import ProjectSummary from "../components/ui/projectSummary";
+import astroArena from "../assets/astro-arena.png"
 
 export default function Project1(){
-    var role = "Lorem ipsum"
-    var goal = "Bacon ipsum dolor amet alcatra corned beef bacon t-bone mortadella brisket flank. Tri-tip t-bone meatloaf shoulder spare ribs turkey. Ball tip bacon turducken, alcatra polony tri-tip andouille pork loin buffalo pork belly drumstick t-bone short loin kielbasa. Mortadella rump picanha meatloaf bacon turkey buffalo ball tip chislic. Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."
-    var outcomes = "Bacon ipsum dolor amet alcatra corned beef bacon t-bone mortadella brisket flank. Tri-tip t-bone meatloaf shoulder spare ribs turkey. Ball tip bacon turducken, alcatra polony tri-tip andouille pork loin buffalo pork belly drumstick t-bone short loin kielbasa. Mortadella rump picanha meatloaf bacon turkey buffalo ball tip chislic. Boudin venison leberkas, beef ribs pastrami turkey meatloaf corned beef rump doner pork loin."
+    var role = "Lead programmer"
+    var goal = "A completed, working IT project completed within a timeframe of a few months. This ended up being a networked multiplayer turn-based game."
+    var outcomes = "I developed game logic and networking code beyond what we initally expected to achieve, in that I was able to implement a lobby system to handle multiplayer connections in addition to a working game."
 
     return(
         <Flex direction="column">
-        <Heading alignSelf={{base: "center", md: "start"}} ml="5vw" mt="5vh" size="5xl">Project 1</Heading>
+        <Heading alignSelf={{base: "center", md: "start"}} ml="5vw" mt="5vh" size="5xl">Astro Arena</Heading>
         <ProjectSummary role={role} goal={goal} outcomes={outcomes} />
+        <VStack mx="5vw" >
+            <Image my="4" width={{base: "100%", lg:"70%"}} alt="Astro Arena Screenshot" src={astroArena} />
+        </VStack>
         </Flex>
     )
 }

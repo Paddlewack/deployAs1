@@ -14,33 +14,27 @@ export default function Home(){
         <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)", lg: "repeat(3, 1fr" }} gap={4} padding={4}>
             <Card.Root bg="cream" width="80%" key="1" mx="auto">
                 <Card.Body  gap="2">
-                <Card.Title>Skill 1</Card.Title>
+                <Card.Title>Programming</Card.Title>
                 <Card.Description>
-                    This is the card body. Lorem ipsum dolor sit amet, consectetur
-          adipiscing elit. Curabitur nec odio vel dui euismod fermentum.
-          Curabitur nec odio vel dui euismod fermentum.
+                    Includes experience in C#, CSS, HTML, JavaScript, and React. These have been used for web development and game development in Unity game engine.
                 </Card.Description>
                 </Card.Body>
             </Card.Root>
 
             <Card.Root bg="cream" width="80%" key="2" mx="auto">
                 <Card.Body gap="2">
-                <Card.Title>Skill 2</Card.Title>
+                <Card.Title>Networking</Card.Title>
                 <Card.Description>
-                    This is the card body. Lorem ipsum dolor sit amet, consectetur
-          adipiscing elit. Curabitur nec odio vel dui euismod fermentum.
-          Curabitur nec odio vel dui euismod fermentum.
+                    Knowledge of internet protocols and routing and switching principles learned through Cisco certifications, which I plan to continue to expand in the near future.
                 </Card.Description>
                 </Card.Body>
             </Card.Root>
 
             <Card.Root bg="cream" width="80%" key="3" mx="auto">
                 <Card.Body gap="2">
-                <Card.Title>Skill 3</Card.Title>
+                <Card.Title>Database</Card.Title>
                 <Card.Description>
-                    This is the card body. Lorem ipsum dolor sit amet, consectetur
-          adipiscing elit. Curabitur nec odio vel dui euismod fermentum.
-          Curabitur nec odio vel dui euismod fermentum.
+                    Experience with SQL and knowledge of database design principles.
                 </Card.Description>
                 </Card.Body>
             </Card.Root>
